@@ -56,9 +56,14 @@ export const CreateForm = ({setIsLogin}:ICreateForm) => {
             const now = new Date()
             const expiresAt = new Date(now.getTime() + res.response.expires_in * 1000)
 
-            await saveAccessToken(res.response.access_token, expiresAt)
-            await saveExpiresAt(expiresAt)
-            UpdateUserStorage(res.response)
+
+            try {
+                await saveAccessToken(res.response.access_token, expiresAt)
+                await saveExpiresAt(expiresAt)
+                UpdateUserStorage(res.response)
+            } catch (e) {
+                console.error("Erro inesperado ao salvar token: ", e)
+            }
 
             const previous = searchParams.get('previous')
             const pathname = previous ?? "/home"
