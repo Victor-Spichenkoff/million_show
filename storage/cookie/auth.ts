@@ -6,7 +6,7 @@ export const saveAccessToken = async (accessToken: string, expiresAt: Date) => {
     const cookieStore = await cookies()
     cookieStore.set('access_token', accessToken, {
         httpOnly: true,
-        secure: true,
+        secure: process.env.NODE_ENV !== 'development',
         sameSite: 'lax',
         expires: expiresAt,
         path: '/',
@@ -18,7 +18,7 @@ export const saveExpiresAt = async (expiresAt: Date) => {
     const cookieStore = await cookies()
     cookieStore.set('2748', expiresAt.toString(), {
         httpOnly: true,
-        secure: true,
+        secure: process.env.NODE_ENV !== 'development',
         sameSite: 'lax',
         expires: expiresAt,
         path: '/',
